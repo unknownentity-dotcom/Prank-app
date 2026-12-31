@@ -1,15 +1,31 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style></style>
-    body {
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
       background-color: #000;
       color: #00ff41;
       font-family: monospace;
-      padding: 20px;
-      margin: 0;
-      font-size: 16px;
+      overflow: hidden;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+    #screen-container {
+      width: 100%;
+      height: 100%;
+      padding: 16px;
+      font-size: 14px;
+      line-height: 1.4;
+      word-wrap: break-word;
       overflow: hidden;
     }
     .blink { animation: blinker 1s linear infinite; }
@@ -18,20 +34,30 @@
     #popup-overlay {
       display: none;
       position: fixed;
-      top: 0; left: 0;
-      width: 100vw; height: 100vh;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       background: #000;
       z-index: 999;
+      padding: 16px;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
+      overflow: hidden;
     }
     #popup-overlay img {
-      width: 90%;
-      max-height: 70%;
+      max-width: 85%;
+      max-height: 55%;
+      width: auto;
+      height: auto;
       object-fit: contain;
       animation: shake 0.2s infinite;
+    }
+    #popup-overlay h2 {
+      color: red;
+      margin-top: 16px;
+      font-size: 22px;
     }
     @keyframes shake {
       0% { transform: translate(3px, 3px); }
@@ -42,12 +68,14 @@
 </head>
 <body>
   <audio id="bg-audio" src="horror.mp3" autoplay loop></audio>
-  <div id="terminal"></div>
-  <span class="blink">_</span>
+
+  <div id="screen-container">
+    <span id="terminal"></span><span class="blink">_</span>
+  </div>
 
   <div id="popup-overlay">
     <img id="skull-img" src="skull1.jpg" alt="Warning">
-    <h2 style="color: red; margin-top: 20px;">SYSTEM HACKED!</h2>
+    <h2>SYSTEM HACKED!</h2>
   </div>
 
   <script>
@@ -59,7 +87,7 @@
       "Bypassing lockscreen security...",
       "Accessing front camera...",
       "Downloading private data...",
-      "<br><strong style='color:red;'>CRITICAL BREACH DETECTED!</strong>"
+      "<br><strong style='color:red; font-size:16px;'>CRITICAL BREACH DETECTED!</strong>"
     ];
     let i = 0;
     const term = document.getElementById("terminal");
