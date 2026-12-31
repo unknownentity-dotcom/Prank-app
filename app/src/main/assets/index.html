@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background-color: #000;
+      color: #00ff41;
+      font-family: monospace;
+      padding: 20px;
+      margin: 0;
+      font-size: 16px;
+      overflow: hidden;
+    }
+    .blink { animation: blinker 1s linear infinite; }
+    @keyframes blinker { 50% { opacity: 0; } }
+
+    #popup-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background: #000;
+      z-index: 999;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    #popup-overlay img {
+      width: 90%;
+      max-height: 70%;
+      object-fit: contain;
+      animation: shake 0.2s infinite;
+    }
+    @keyframes shake {
+      0% { transform: translate(3px, 3px); }
+      50% { transform: translate(-3px, -3px); }
+      100% { transform: translate(3px, -3px); }
+    }
+  </style>
+</head>
+<body>
+  <audio id="bg-audio" src="horror.mp3" autoplay loop></audio>
+  <div id="terminal"></div>
+  <span class="blink">_</span>
+
+  <div id="popup-overlay">
+    <img id="skull-img" src="skull1.jpg" alt="Warning">
+    <h2 style="color: red; margin-top: 20px;">SYSTEM HACKED!</h2>
+  </div>
+
+  <script>
+    const audio = document.getElementById("bg-audio");
+    audio.play().catch(() => {});
+
+    const lines = [
+      "Connecting to device kernel...",
+      "Bypassing lockscreen security...",
+      "Accessing front camera...",
+      "Downloading private data...",
+      "<br><strong style='color:red;'>CRITICAL BREACH DETECTED!</strong>"
+    ];
+    let i = 0;
+    const term = document.getElementById("terminal");
+    const timer = setInterval(() => {
+      if (i < lines.length) {
+        term.innerHTML += lines[i] + "<br><br>";
+        i++;
+      } else {
+        clearInterval(timer);
+      }
+    }, 1800);
+
+    const images = ["skull1.jpg", "skull2.jpg", "skull3.jpg"];
+    let imgIndex = 0;
+
+    setTimeout(() => {
+      const overlay = document.getElementById("popup-overlay");
+      const imgTag = document.getElementById("skull-img");
+      overlay.style.display = "flex";
+
+      setInterval(() => {
+        imgIndex = (imgIndex + 1) % images.length;
+        imgTag.src = images[imgIndex];
+      }, 1500);
+    }, 11000);
+  </script>
+</body>
+</html>
