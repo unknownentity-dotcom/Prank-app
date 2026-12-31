@@ -14,12 +14,13 @@
     }
     .blink { animation: blinker 1s linear infinite; }
     @keyframes blinker { 50% { opacity: 0; } }
+
     #popup-overlay {
       display: none;
       position: fixed;
       top: 0; left: 0;
       width: 100vw; height: 100vh;
-      background: rgba(0, 0, 0, 0.9);
+      background: #000;
       z-index: 999;
       flex-direction: column;
       justify-content: center;
@@ -27,37 +28,40 @@
       text-align: center;
     }
     #popup-overlay img {
-      max-width: 80%;
-      max-height: 60%;
-      animation: shake 0.3s infinite;
+      width: 90%;
+      max-height: 70%;
+      object-fit: contain;
+      animation: shake 0.2s infinite;
     }
     @keyframes shake {
-      0% { transform: translate(2px, 2px); }
-      50% { transform: translate(-2px, -2px); }
-      100% { transform: translate(2px, -2px); }
+      0% { transform: translate(3px, 3px); }
+      50% { transform: translate(-3px, -3px); }
+      100% { transform: translate(3px, -3px); }
     }
   </style>
 </head>
 <body>
-  <audio id="bg-audio" src="alarm.mp3" autoplay loop></audio>
+
+  <audio id="bg-audio" src="horror.mp3" autoplay loop></audio>
   <div id="terminal"></div>
   <span class="blink">_</span>
 
   <div id="popup-overlay">
-    <img src="skull.png" alt="Warning">
-    <h2 style="color: red; margin-top: 20px;">DEVICE LOCKED!</h2>
-    <p style="color: white;">(Just kidding! Close the app to exit)</p>
+    <img id="skull-img" src="skull1.jpg" alt="Warning">
+    <h2 style="color: red; margin-top: 20px;">SYSTEM HACKED!</h2>
   </div>
 
   <script>
+    // Play horror.mp3 in background
     const audio = document.getElementById("bg-audio");
     audio.play().catch(() => {});
 
+    // Fake terminal lines
     const lines = [
       "Connecting to device kernel...",
       "Bypassing lockscreen security...",
       "Accessing front camera...",
-      "Uploading files to remote server...",
+      "Downloading private data...",
       "<br><strong style='color:red;'>CRITICAL BREACH DETECTED!</strong>"
     ];
     let i = 0;
@@ -71,9 +75,21 @@
       }
     }, 1800);
 
+    // Pop up images starting at 11 seconds, switching every 1.5 seconds
+    const images = ["skull1.jpg", "skull2.jpg", "skull3.jpg"];
+    let imgIndex = 0;
+
     setTimeout(() => {
-      document.getElementById("popup-overlay").style.display = "flex";
-    }, 12000);
+      const overlay = document.getElementById("popup-overlay");
+      const imgTag = document.getElementById("skull-img");
+      overlay.style.display = "flex";
+
+      setInterval(() => {
+        imgIndex = (imgIndex + 1) % images.length;
+        imgTag.src = images[imgIndex];
+      }, 1500);
+    }, 11000);
   </script>
 </body>
 </html>
+
