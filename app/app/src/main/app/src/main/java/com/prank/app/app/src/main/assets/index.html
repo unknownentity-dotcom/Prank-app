@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background-color: #000;
+      color: #00ff41;
+      font-family: monospace;
+      padding: 20px;
+      margin: 0;
+      font-size: 16px;
+      overflow: hidden;
+    }
+    .blink { animation: blinker 1s linear infinite; }
+    @keyframes blinker { 50% { opacity: 0; } }
+    #popup-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 999;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    #popup-overlay img {
+      max-width: 80%;
+      max-height: 60%;
+      animation: shake 0.3s infinite;
+    }
+    @keyframes shake {
+      0% { transform: translate(2px, 2px); }
+      50% { transform: translate(-2px, -2px); }
+      100% { transform: translate(2px, -2px); }
+    }
+  </style>
+</head>
+<body>
+  <audio id="bg-audio" src="alarm.mp3" autoplay loop></audio>
+  <div id="terminal"></div>
+  <span class="blink">_</span>
+
+  <div id="popup-overlay">
+    <img src="skull.png" alt="Warning">
+    <h2 style="color: red; margin-top: 20px;">DEVICE LOCKED!</h2>
+    <p style="color: white;">(Just kidding! Close the app to exit)</p>
+  </div>
+
+  <script>
+    const audio = document.getElementById("bg-audio");
+    audio.play().catch(() => {});
+
+    const lines = [
+      "Connecting to device kernel...",
+      "Bypassing lockscreen security...",
+      "Accessing front camera...",
+      "Uploading files to remote server...",
+      "<br><strong style='color:red;'>CRITICAL BREACH DETECTED!</strong>"
+    ];
+    let i = 0;
+    const term = document.getElementById("terminal");
+    const timer = setInterval(() => {
+      if (i < lines.length) {
+        term.innerHTML += lines[i] + "<br><br>";
+        i++;
+      } else {
+        clearInterval(timer);
+      }
+    }, 1800);
+
+    setTimeout(() => {
+      document.getElementById("popup-overlay").style.display = "flex";
+    }, 12000);
+  </script>
+</body>
+</html>
