@@ -16,21 +16,96 @@
       font-family: monospace;
       overflow: hidden;
       position: fixed;
-      top: 0;
-      left: 0;
+      inset: 0;
     }
+
+    /* Phase 1: Terminal */
     #screen-container {
       width: 100%;
       height: 100%;
       padding: 16px;
-      font-size: 14px;
-      line-height: 1.4;
-      word-wrap: break-word;
-      overflow: hidden;
+      font-size: 13px;
+      line-height: 1.45;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
-    .blink { animation: blinker 1s linear infinite; }
+    .blink { animation: blinker 0.8s linear infinite; }
     @keyframes blinker { 50% { opacity: 0; } }
 
+    #progress-box {
+      display: none;
+      border: 1px solid #ff0033;
+      padding: 8px;
+      background: rgba(255, 0, 51, 0.1);
+      color: #ff0033;
+    }
+    #progress-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: #220008;
+      margin-top: 6px;
+    }
+    #progress-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: #ff0033;
+      transition: width 0.2s linear;
+    }
+
+    /* Phase 2: Fake Camera & Mic Spy Screen */
+    #spy-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #0a0000;
+      color: #fff;
+      padding: 20px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      border: 4px solid #ff0000;
+      z-index: 500;
+    }
+    .rec-badge {
+      background: #ff0000;
+      color: #fff;
+      padding: 4px 12px;
+      font-weight: bold;
+      font-size: 14px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+      animation: blinker 0.6s infinite;
+    }
+    .radar-ring {
+      width: 120px;
+      height: 120px;
+      border: 2px dashed #ff0000;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #ff0000;
+      font-size: 12px;
+      margin: 16px 0;
+      animation: spin 3s linear infinite;
+    }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    /* Phase 3: Screen Glitch Flash */
+    .glitch-mode {
+      animation: screen-glitch 0.12s infinite !important;
+    }
+    @keyframes screen-glitch {
+      0% { background-color: #000; transform: translate(0, 0); }
+      25% { background-color: #330000; transform: translate(-4px, 3px); }
+      50% { background-color: #fff; filter: invert(1); transform: translate(4px, -3px); }
+      75% { background-color: #ff0000; transform: translate(-3px, -2px); }
+      100% { background-color: #000; transform: translate(0, 0); }
+    }
+
+    /* Phase 4: Skull Jump-Scare Overlay */
     #popup-overlay {
       display: none;
       position: fixed;
@@ -44,50 +119,80 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      overflow: hidden;
+      animation: red-strobe 0.4s infinite;
+    }
+    @keyframes red-strobe {
+      0%, 100% { background-color: #000; }
+      50% { background-color: #2b0000; }
     }
     #popup-overlay img {
-      max-width: 85%;
+      max-width: 88%;
       max-height: 55%;
-      width: auto;
-      height: auto;
       object-fit: contain;
-      animation: shake 0.2s infinite;
+      animation: shake 0.15s infinite;
     }
     #popup-overlay h2 {
-      color: red;
+      color: #ff0000;
       margin-top: 16px;
-      font-size: 22px;
+      font-size: 24px;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px #ff0000;
+    }
+    #popup-overlay p {
+      color: #ccc;
+      font-size: 12px;
+      margin-top: 8px;
     }
     @keyframes shake {
-      0% { transform: translate(3px, 3px); }
-      50% { transform: translate(-3px, -3px); }
-      100% { transform: translate(3px, -3px); }
+      0% { transform: translate(4px, 3px) rotate(1deg); }
+      50% { transform: translate(-4px, -3px) rotate(-1deg); }
+      100% { transform: translate(3px, -4px) rotate(1deg); }
     }
   </style>
 </head>
 <body>
   <audio id="bg-audio" src="horror.mp3" autoplay loop></audio>
 
+  <!-- Phase 1: Hacking Terminal -->
   <div id="screen-container">
-    <span id="terminal"></span><span class="blink">_</span>
+    <div>
+      <span id="terminal"></span><span class="blink">_</span>
+    </div>
+    <div id="progress-box">
+      <div id="progress-label">UPLOADING GALLERY & CHATS: 0%</div>
+      <div id="progress-bar-bg"><div id="progress-bar-fill"></div></div>
+    </div>
   </div>
 
+  <!-- Phase 2: Fake Front Cam & Mic Intercept -->
+  <div id="spy-screen">
+    <div class="rec-badge">● LIVE FEED ACTIVE</div>
+    <h3 style="color: #ff3333; font-size: 18px;">FRONT CAMERA & MIC HIJACKED</h3>
+    <div class="radar-ring">STREAMING...</div>
+    <p style="font-size: 13px; color: #ffaaaa; line-height: 1.5;">
+      REMOTE HOST CONNECTED<br>
+      GPS LOCATION: LOCKED<br>
+      SYSTEM OVERRIDE IN PROGRESS...
+    </p>
+  </div>
+
+  <!-- Phase 4: Skull Jump-Scare -->
   <div id="popup-overlay">
     <img id="skull-img" src="skull1.jpg" alt="Warning">
-    <h2>SYSTEM HACKED!</h2>
+    <h2>YOUR DEVICE IS OURS</h2>
+    <p>ALL FILES ENCRYPTED • NO ESCAPE</p>
   </div>
 
   <script>
     const audio = document.getElementById("bg-audio");
     audio.play().catch(() => {});
 
+    // Phase 1: Rapid terminal text (0 to 5.5s)
     const lines = [
-      "Connecting to device kernel...",
-      "Bypassing lockscreen security...",
-      "Accessing front camera...",
-      "Downloading private data...",
-      "<br><strong style='color:red; font-size:16px;'>CRITICAL BREACH DETECTED!</strong>"
+      "[!] ROOT ACCESS GRANTED...",
+      "[!] BYPASSING ANDROID SECURITY...",
+      "[!] EXTRACTING CONTACTS & PHOTOS...",
+      "<span style='color:#ff0033;'>[CRITICAL] REMOTE TROJAN INSTALLED!</span>"
     ];
     let i = 0;
     const term = document.getElementById("terminal");
@@ -98,12 +203,41 @@
       } else {
         clearInterval(timer);
       }
-    }, 1800);
+    }, 1100);
 
+    // Progress bar starts at 2.5s
+    setTimeout(() => {
+      document.getElementById("progress-box").style.display = "block";
+      let pct = 0;
+      const bar = document.getElementById("progress-bar-fill");
+      const label = document.getElementById("progress-label");
+      const pTimer = setInterval(() => {
+        pct += 5;
+        if (pct <= 100) {
+          bar.style.width = pct + "%";
+          label.innerText = "UPLOADING GALLERY & CHATS: " + pct + "%";
+        } else {
+          clearInterval(pTimer);
+        }
+      }, 150);
+    }, 2500);
+
+    // Phase 2: Switch to Fake Camera/Mic Takeover at 6s
+    setTimeout(() => {
+      document.getElementById("screen-container").style.display = "none";
+      document.getElementById("spy-screen").style.display = "flex";
+    }, 6000);
+
+    // Phase 3: Violent Glitch Flash at 9.5s
+    setTimeout(() => {
+      document.getElementById("spy-screen").classList.add("glitch-mode");
+    }, 9500);
+
+    // Phase 4: Skull Jump-Scare at 11s
     const images = ["skull1.jpg", "skull2.jpg", "skull3.jpg"];
     let imgIndex = 0;
-
     setTimeout(() => {
+      document.getElementById("spy-screen").style.display = "none";
       const overlay = document.getElementById("popup-overlay");
       const imgTag = document.getElementById("skull-img");
       overlay.style.display = "flex";
@@ -111,7 +245,7 @@
       setInterval(() => {
         imgIndex = (imgIndex + 1) % images.length;
         imgTag.src = images[imgIndex];
-      }, 1500);
+      }, 900);
     }, 11000);
   </script>
 </body>
